@@ -1,0 +1,7 @@
+Kenney Furniture Kit — CC0 1.0 Universal
+
+The included models are by Kenney and are dedicated to the public domain under CC0 1.0 Universal. The author relinquishes copyright and related rights to the extent allowed by law. See the full legal code at:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Source pack: https://kenney.nl/assets/furniture-kit
+Models mirror/catalog source: https://github.com/Hidencod/tge-assets
