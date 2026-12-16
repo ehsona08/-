@@ -82,7 +82,7 @@ function makeRoom(r){const {x,z}=roomPosition(r.slot||0),g=new THREE.Group();g.p
   return g;
 }
 function makeAvatar(resident,index){const g=new THREE.Group();world.add(g);const startRoom=state.rooms.find(r=>r.id===resident.roomId)||state.rooms[index%state.rooms.length];const p=roomPosition(startRoom.slot||0);g.position.set(p.x+(index%2?-.25:.28),(startRoom.floorIndex-1)*1.85,p.z+(index%2?-.25:.18));g.userData.residentId=resident.id;
-  const skin=mat(resident.skin||'#e3b18e'),top=mat(resident.top||'#d9aaa5'),bottom=mat(resident.bottom||'#778c70'),hair=mat(resident.hair||'#755a48');
+  const skin=mat(resident.skin||'#e3b18e'),top=mat(resident.top||'#d9aaa5'),bottom=mat(resident.bottom||'#778c70'),hair=mat(resident.hair||'#755a48'),pink=mat('#d6a5a1');
   const torso=mesh(new THREE.CapsuleGeometry(.22,.27,4,8),top,g,0,.72,0);torso.scale.z=.7;mesh(new THREE.SphereGeometry(.19,16,12),skin,g,0,1.18,0);mesh(new THREE.SphereGeometry(.205,12,9),hair,g,0,1.3,-.03).scale.set(.98,.52,.9);
   mesh(new THREE.SphereGeometry(.023,8,6),mat('#463e39'),g,-.07,1.19,.166);mesh(new THREE.SphereGeometry(.023,8,6),mat('#463e39'),g,.07,1.19,.166);mesh(new THREE.SphereGeometry(.016,8,6),mat('#d58f87'),g,0,1.1,.183);
   if(resident.hat==='Бантик'){for(const side of [-1,1]){const loop=mesh(new THREE.SphereGeometry(.095,12,8),pink,g,side*.13,1.43,0);loop.scale.set(1,.62,.4);}mesh(new THREE.SphereGeometry(.045,10,6),mat('#d88b94'),g,0,1.43,0)}else if(resident.hat&&resident.hat!=='Нет'){const hat=mesh(new THREE.SphereGeometry(.22,12,8),mat(resident.hat==='Платок'?'#dca79e':resident.hat==='Тюрбан'?'#c5aa83':'#caa4a2'),g,0,1.39,-.01);hat.scale.set(1,.35,1)}
