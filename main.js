@@ -44,6 +44,11 @@ function roundedBox(w,h,d,r,color,parent,x,y,z){const g=new THREE.BoxGeometry(w,
 const assetByType={bed:'beddouble',sofa:'loungesofa',chair:'chair',table:'tablecrosscloth',wardrobe:'bookcaseopen',shelf:'bookcaseopen',stove:'kitchenstove',bath:'bathtub',tv:'televisionmodern',plant:'plantsmall1',rug:'rugrectangle',lamp:'lamproundfloor',toilet:'toilet',toy:'bear'};
 const modelBounds={bed:[.88,.5,.68],sofa:[.95,.58,.52],chair:[.4,.72,.44],table:[1,.64,.76],wardrobe:[.58,.95,.34],shelf:[.58,.84,.34],stove:[.48,.65,.42],bath:[.9,.42,.55],tv:[.62,.45,.18],plant:[.27,.52,.27],rug:[1.05,.05,.72],lamp:[.27,.68,.27],toilet:[.3,.48,.4],toy:[.26,.3,.22]};
 const loadedModels=new Map();let assetsReady=false;
+async function loadFurnitureModel(name){
+  // Локально модели лежат в assets/furniture; в корневой загрузке GitHub — рядом с index.html.
+  let lastError;for(const path of [`./assets/furniture/${name}.glb`,`./${name}.glb`]){try{return await new GLTFLoader().loadAsync(path)}catch(error){lastError=error}}
+  throw lastError;
+}
 function addFurniture(group,type,x,z,color='#d1ad8d',scale=1,rotation=0){
   // Используем CC0 GLB из assets/furniture; процедурная форма служит только до загрузки файла.
   const asset=assetByType[type],prototype=asset&&loadedModels.get(asset);
@@ -149,5 +154,5 @@ renderResidents();renderRooms();updateFloorOptions();
 // каталог хранит тип предмета и путь к glb, модель помещается в нужный слот.
 const modelRegistry={};async function loadAssetFurniture(path,parent,type,x,z,scale=1){try{const gltf=await new GLTFLoader().loadAsync(path);const model=gltf.scene;model.position.set(x,0,z);model.scale.setScalar(scale);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});parent.add(model);modelRegistry[type]=path;return model}catch(err){console.warn('Не удалось загрузить модель мебели:',path,err);return null}}
 // GLB загружаются один раз и переиспользуются клонами во всех комнатах.
-await Promise.all([...new Set(Object.values(assetByType))].map(async name=>{try{const gltf=await new GLTFLoader().loadAsync(`./assets/furniture/${name}.glb`);loadedModels.set(name,gltf.scene)}catch(err){console.warn(`Модель ${name}.glb не загрузилась`,err)}}));assetsReady=true;renderAll();
+await Promise.all([...new Set(Object.values(assetByType))].map(async name=>{try{const gltf=await loadFurnitureModel(name);loadedModels.set(name,gltf.scene)}catch(err){console.warn(`Модель ${name}.glb не загрузилась`,err)}}));assetsReady=true;renderAll();
 window.houseGame={state,loadAssetFurniture,save:persist,storageKey:STORAGE_KEY};
