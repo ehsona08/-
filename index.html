@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3ed" />
+  <meta name="description" content="Уютный интерактивный дом большой семьи" />
+  <title>Дом большой семьи · уютный мир</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Дом большой семьи"><span class="brand-mark">⌂</span><span><b>дом большой семьи</b><small>уют начинается здесь</small></span></a>
+      <div class="top-actions"><div class="save-state"><span class="pulse"></span> Дом сохранён</div><button class="icon-button" id="soundBtn" aria-label="Звук">♫</button><button class="avatar-mini" id="profileBtn">А</button></div>
+    </header>
+    <main class="layout">
+      <section class="world-panel">
+        <div class="scene-wrap" id="sceneWrap">
+          <canvas id="world" aria-label="Трёхмерная сцена дома"></canvas>
+          <div class="scene-top"><div class="weather-pill"><span>☀</span> ясное утро <i>·</i> 18°</div><div class="floor-switch" id="floorSwitch"><button class="floor-active" data-floor="all">Весь дом</button><button data-floor="1">1 этаж</button></div></div>
+          <div class="scene-caption"><span class="caption-dot"></span><span id="sceneCaption">Тихое утро в нашем доме</span></div>
+          <div class="scene-tools"><button id="zoomOut" title="Отдалить">−</button><button id="zoomIn" title="Приблизить">+</button><button id="resetView" title="Вернуть обзор">⌖</button></div>
+          <div class="hint-chip">↗ Перетаскивай, чтобы осмотреть дом</div>
+        </div>
+        <div class="quick-actions"><button class="gather-card dinner" id="dinnerBtn"><span class="action-icon">♨</span><span><b>Все к столу</b><small>Собраться за ужином</small></span><span class="arrow">↗</span></button><button class="gather-card movie" id="tvBtn"><span class="action-icon">▣</span><span><b>Вечер у ТВ</b><small>Время побыть вместе</small></span><span class="arrow">↗</span></button></div>
+      </section>
+      <aside class="side-panel">
+        <section class="welcome"><div class="welcome-eyebrow"><span>✿</span> наш маленький мир</div><h1>Дом, в котором<br><em>всегда есть место</em></h1><p>Здесь растёт большая семья, появляются уютные комнаты и каждый день случается что-то тёплое.</p><div class="bismillah">Бисмиллаh — начнём день с добром</div></section>
+        <section class="residents-section"><div class="section-heading"><div><span class="eyebrow">НАША СЕМЬЯ</span><h2>Кто дома <span id="residentCount">2</span></h2></div><button class="text-button" id="addResidentTop">+ пригласить</button></div><div class="resident-list" id="residentList"></div></section>
+        <section class="rooms-section"><div class="section-heading"><div><span class="eyebrow">ПРОСТРАНСТВО</span><h2>Комнаты <span id="roomCount">6</span></h2></div><button class="round-add" id="addRoomTop" aria-label="Добавить комнату">+</button></div><div class="room-grid" id="roomGrid"></div><div class="floor-note" id="floorNote">⌂ Дом растёт, когда семье нужно больше места.</div></section>
+        <section class="home-footer"><span class="leaf-icon">❋</span><span>«Вместе — уютнее»</span><b>Альхамдулилляh</b></section>
+      </aside>
+    </main>
+    <footer class="mobile-nav"><button class="nav-selected">⌂<small>Дом</small></button><button id="navPeople">♡<small>Семья</small></button><button id="navRooms">▦<small>Комнаты</small></button><button id="chatOpen">☏<small>Чат</small></button></footer>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
